@@ -1,0 +1,1 @@
+## Analisis Horizontal & Vertical Scaling - Ditulis Oleh Erastus Liubeta Septian
