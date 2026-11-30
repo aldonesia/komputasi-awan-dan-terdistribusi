@@ -59,6 +59,7 @@ Mitigasi:
   - *Asynchronous Message Queue dengan Idempotency:* Menerapkan message broker terdistribusi dengan mekanisme retry otomatis dan kunci idempotency berbasis nomor registrasi transaksi agar pembaruan dari daerah tetap berurutan saat jaringan pulih.
   - *Arsitektur Active-Active Multi-Region PDN:* Menerapkan replikasi sinkron (synchronous replication) antar-Pusat Data Nasional di lokasi geografis berbeda untuk basis data inti guna menjamin Recovery Point Objective (RPO) mendekati nol.
 
+
 ---
 
 4. Bandingkan singkat dengan **satu alternatif yang kalian tolak** — kenapa alternatif itu kurang tepat (mis. kenapa Public Cloud murni ditolak, atau kenapa Private Cloud murni dianggap kurang skalabel).
