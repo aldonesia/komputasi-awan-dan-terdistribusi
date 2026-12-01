@@ -30,11 +30,11 @@ Private Cloud, karena model cloud computing yang infrastrukturnya digunakan seca
 a. IaaS, digunakan untuk infrastruktur inti sistem, seperti:
 - Server untuk aplikasi kependudukan.
 - Virtual machine dan jaringan internal.
-- Penyimpanan data NIK dan biometrik.  
+- Penyimpanan data NIK dan biometrik.
 b. PaaS, digunakan untuk pengelolaan platform aplikasi dan database, seperti:
 - Database Management System.
 - Platform pengembangan dan pengujian aplikasi.
-- Middleware dan API untuk komunikasi antarinstansi.  
+- Middleware dan API untuk komunikasi antarinstansi.
 c. SaaS, digunakan untuk layanan aplikasi yang siap digunakan, seperti:
 - Portal layanan administrasi kependudukan.
 - Dashboard pemantauan penggunaan sistem.
