@@ -53,13 +53,13 @@ Risiko | Dampak | Mitigasi |
 4. Bandingkan singkat dengan **satu alternatif yang kalian tolak** — kenapa alternatif itu kurang tepat (mis. kenapa Public Cloud murni ditolak, atau kenapa Private Cloud murni dianggap kurang skalabel).
 Alternatif: Public Cloud  
 ```md
-| Aspek	| Private Cloud | Public Cloud |
-|---------|---------|---------|
+| Aspek | Private Cloud | Public Cloud |
+|---|---|---|
 | Kepemilikan dan kontrol | Dikendalikan pemerintah. | Infrastruktur dikendalikan penyedia layanan cloud. |
 | Kerahasiaan data | Kontrol langsung terhadap infrastruktur dan kebijakan keamanan. | Bergantung pada pengaturan keamanan dan tanggung jawab penyedia. |
 | Skalabilitas | Dapat ditingkatkan sesuai kapasitas infrastruktur pemerintah. | Umumnya sangat fleksibel dan mudah ditingkatkan. |
 | Pengelolaan | Membutuhkan pengelolaan infrastruktur oleh pemerintah. | Sebagian besar infrastruktur dikelola penyedia. |
-| Kesesuaian kasus | Sangat sesuai.	| Kurang sesuai untuk penyimpanan dan pemrosesan data kependudukan inti dalam kondisi yang ditetapkan. |  
+| Kesesuaian kasus | Sangat sesuai. | Kurang sesuai untuk penyimpanan dan pemrosesan data kependudukan inti dalam kondisi yang ditetapkan. |
 ## Struktur Submission
 
 ```
