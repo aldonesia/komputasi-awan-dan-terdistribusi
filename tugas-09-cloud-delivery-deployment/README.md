@@ -41,7 +41,36 @@ Pendekatan *multi-tier* digunakan agar kontrol keamanan berbanding lurus dengan 
 | **Portal Layanan Publik & Monitoring**<br>*(Cek status pengajuan KTP-el, pelaporan data, dashboard analitik eksekutif)* | **SaaS / Managed PaaS** | Mempercepat distribusi layanan informasi non-sensitif (statis) kepada masyarakat luas melalui jaringan CDN terkelola, serta menyediakan layanan kolaborasi dan *ticketing* bantuan antar-operator Dukcapil daerah dengan pemeliharaan minimal. |
 
 3. Jelaskan **minimal 2 risiko spesifik** dari pilihan kalian dan mitigasinya (mis. jika Hybrid Cloud dipilih: risiko sinkronisasi data antara private & public segment).
+
+**Jawaban:**
+
+Risiko 1: Kebocoran Data pada Lapisan Integrasi (Private–Public Boundary)
+
+Saat portal atau API Gateway di segmen Public Cloud meneruskan permintaan verifikasi KYC ke Private Cloud, celah pada konfigurasi API atau man-in-the-middle berpotensi mengekspos data NIK dan biometrik warga.
+
+Mitigasi:
+  - *Zero-Data-at-Rest di Public Cloud:* Segmen Public Cloud dilarang menyimpan payload data kependudukan maupun biometrik dalam disk persisten. Layanan KYC hanya mengembalikan respons boolean/skor kecocokan (Match: True/False atau Similarity: 98%) alih-alih mengirimkan data mentah warga ke bank.
+  - *Konektivitas Privat & mTLS:* Menggunakan jalur dedicated leased line (VPN IPsec/MPLS khusus pemerintah) dengan autentikasi dua arah (Mutual TLS) serta tokenisasi NIK sebelum melintasi batas jaringan.
+
+Risiko 2: Kegagalan Sinkronisasi & Inkonsistensi Data Antardaerah (Split-Brain / Replication Lag)
+Ribuan kantor Dukcapil daerah melakukan pembaruan status kependudukan (kelahiran, kematian, pindah domisili) secara bersamaan. Jika konektivitas antara edge dan Private Cloud pusat terganggu saat beban puncak, dapat terjadi data ganda atau penggunaan NIK warga yang sudah meninggal untuk transaksi perbankan.
+
+Mitigasi:
+  - *Asynchronous Message Queue dengan Idempotency:* Menerapkan message broker terdistribusi dengan mekanisme retry otomatis dan kunci idempotency berbasis nomor registrasi transaksi agar pembaruan dari daerah tetap berurutan saat jaringan pulih.
+  - *Arsitektur Active-Active Multi-Region PDN:* Menerapkan replikasi sinkron (synchronous replication) antar-Pusat Data Nasional di lokasi geografis berbeda untuk basis data inti guna menjamin Recovery Point Objective (RPO) mendekati nol.
+
+
+---
+
 4. Bandingkan singkat dengan **satu alternatif yang kalian tolak** — kenapa alternatif itu kurang tepat (mis. kenapa Public Cloud murni ditolak, atau kenapa Private Cloud murni dianggap kurang skalabel).
+
+**Jawaban:**
+
+Public Cloud Murni ditolak meskipun menawarkan elastisitas tertinggi dan biaya awal terendah, dengan alasan fundamental berikut:
+
+1. Pelanggaran Prinsip Kedaulatan & Pengendalian Penuh Data: Data biometrik (sidik jari, iris mata, wajah) bersifat permanen dan tidak dapat diubah seumur hidup jika bocor. Menempatkan basis data inti di infrastruktur yang dikelola vendor komersial—terutama penyedia asing—berisiko menimbulkan konflik yurisdiksi hukum lintas negara dan tidak memenuhi syarat kendali mutlak oleh negara.
+2. Risiko Multi-Tenancy Tingkat Tinggi: Pada Public Cloud murni, beban kerja kependudukan berbagi perangkat keras fisik dengan penyewa komersial lain, sehingga meningkatkan permukaan serangan (attack surface) terhadap kerentanan side-channel pada hypervisor.
+3. Ketergantungan Vendor (*Vendor Lock-In) pada Aset Vital Negara: Pemindahan petabyte data biometrik warga negara jika terjadi pemutusan kontrak atau perubahan kebijakan penyedia *cloud akan memakan waktu bertahun-tahun dan melumpuhkan layanan administrasi publik nasional.
 
 ## Struktur Submission
 

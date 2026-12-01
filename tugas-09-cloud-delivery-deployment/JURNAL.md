@@ -9,7 +9,9 @@
   - Akhirnya kami pilih **Hybrid Cloud** karena paling pas buat nyatuin dua kebutuhan itu. Database utama kependudukan dan biometrik tetap disimpan aman di **Private Cloud** milik negara (Pusat Data Nasional) supaya kendalinya penuh di tangan pemerintah, sementara bagian depan kayak *API Gateway*, *caching*, dan portal cek status ditaruh di **Public Cloud** biar gampang di-*scale up* pas trafik lagi tinggi.
 
 ## Diskusi service model per komponen
-- ...
+- Database inti kependudukan & biometrik (NIK, KK, data biometrik) → IaaS (di Private Cloud):* Kami pilih *IaaS* supaya tim keamanan negara bisa pegang kendali penuh—mulai dari atur OS, sekat jaringan, enkripsi data, sampai pegang kunci kriptografi (HSM) sendiri tanpa banyak bergantung ke pihak ketiga.
+- API Gateway & mesin verifikasi KYC (buat bank, polisi, instansi lain) → PaaS (di Hybrid/Public Edge): Kami pilih *PaaS* yang bisa auto-scaling (misalnya pakai kontainer/Kubernetes) biar kuat nahan lonjakan request verifikasi NIK pas jam sibuk, tapi tim teknis nggak perlu capek ngurus patching OS server satu per satu.
+- Portal publik & monitoring/tiket (cek status layanan, dashboard, bantuan operator daerah) → SaaS / Managed PaaS: Kami pilih *SaaS* atau Managed PaaS supaya halaman informasi publik gampang di-deliver cepat ke banyak orang dan urusan ticketing atau kolaborasi antar-petugas bisa langsung jalan tanpa repot maintenance dari nol.
 
 ## Log Penggunaan AI (Level 2)
 
