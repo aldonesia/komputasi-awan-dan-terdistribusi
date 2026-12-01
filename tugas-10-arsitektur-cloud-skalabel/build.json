@@ -1,0 +1,12 @@
+{
+  "output": "ANALISIS.md",
+  "build": [
+    "susunan/identitas.md",
+    "susunan/jawaban-kelompok.md",
+    "susunan/analisis-assyifadwi.md",
+    "susunan/analisis-rovino.md",
+    "susunan/analisis-amirah.md",
+    "susunan/analisis-eras.md",
+    "susunan/kesimpulan-kelompok.md"
+  ]
+}
