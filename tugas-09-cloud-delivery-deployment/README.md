@@ -17,7 +17,7 @@ Pemerintah ingin membangun **Sistem Data Kependudukan** (nama, NIK, alamat, data
   
 Private Cloud, karena model cloud computing yang infrastrukturnya digunakan secara eksklusif oleh satu organisasi. Dalam kasus ini, infrastruktur cloud dikelola dan dikendalikan oleh pemerintah sehingga data kependudukan tetap berada dalam lingkungan yang memiliki kontrol penuh dari negara.  
 *Analisis berdasarkan 5 karakteristik esensial NIST*  
-```md
+```
 | Karakteristik NIST | Penerapan pada sistem kependudukan |
 |---------|---------|
 | On-demand self-service | Pemerintah dapat menambah kapasitas server, penyimpanan, dan komputasi secara mandiri sesuai kebutuhan. |
