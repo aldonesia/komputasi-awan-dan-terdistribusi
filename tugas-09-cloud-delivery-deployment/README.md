@@ -48,7 +48,10 @@ c. SaaS, digunakan untuk layanan aplikasi yang siap digunakan, seperti:
 | Gangguan pusat data | Kerusakan perangkat keras atau bencana dapat menyebabkan layanan tidak tersedia. | Menyediakan pusat data cadangan (Disaster Recovery Center/DRC), backup berkala, dan replikasi data yang aman. |
   
 4. Bandingkan singkat dengan **satu alternatif yang kalian tolak** — kenapa alternatif itu kurang tepat (mis. kenapa Public Cloud murni ditolak, atau kenapa Private Cloud murni dianggap kurang skalabel).
-Alternatif: Public Cloud  
+
+**Alternatif yang ditolak: Public Cloud**
+
+Public Cloud memiliki skalabilitas tinggi dan fleksibilitas dalam penggunaan sumber daya. Namun, model ini kurang sesuai untuk sistem kependudukan karena pemerintah membutuhkan kendali penuh terhadap infrastruktur dan pengelolaan data pribadi warga negara.  
 | Aspek | Private Cloud | Public Cloud |
 |---|---|---|
 | Kepemilikan dan kontrol | Dikendalikan pemerintah. | Infrastruktur dikendalikan penyedia layanan cloud. |
@@ -56,6 +59,9 @@ Alternatif: Public Cloud
 | Skalabilitas | Dapat ditingkatkan sesuai kapasitas infrastruktur pemerintah. | Umumnya sangat fleksibel dan mudah ditingkatkan. |
 | Pengelolaan | Membutuhkan pengelolaan infrastruktur oleh pemerintah. | Sebagian besar infrastruktur dikelola penyedia. |
 | Kesesuaian kasus | Sangat sesuai. | Kurang sesuai untuk penyimpanan dan pemrosesan data kependudukan inti dalam kondisi yang ditetapkan. |
+
+**Kesimpulan:** Public Cloud ditolak karena pemerintah membutuhkan kendali penuh terhadap infrastruktur dan keamanan data kependudukan. Oleh karena itu, Private Cloud lebih tepat untuk memenuhi kebutuhan sistem.
+
 ## Struktur Submission
 
 ```
