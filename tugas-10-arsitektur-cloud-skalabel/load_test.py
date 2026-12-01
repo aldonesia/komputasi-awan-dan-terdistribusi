@@ -17,6 +17,7 @@ CONCURRENCY = 30
 
 hasil = Counter()
 lock = threading.Lock()
+semaphore = threading.Semaphore(CONCURRENCY)
 
 
 def kirim_request():
@@ -24,13 +25,16 @@ def kirim_request():
     # (yang berisi INSTANCE_ID dari app/app.py), lalu update `hasil`
     # (Counter) dengan lock supaya thread-safe.
     try:
-        with urllib.request.urlopen(TARGET_URL, timeout=5) as resp:
-            body = resp.read().decode()
-            # TODO 2: ekstrak instance_id dari `body` sesuai format response
-            # yang kalian buat di app.py, lalu:
-            # with lock:
-            #     hasil[instance_id] += 1
-            pass
+        with semaphore:
+            with urllib.request.urlopen(TARGET_URL, timeout=5) as resp:
+                body = resp.read().decode()
+                # TODO 2: ekstrak instance_id dari `body` sesuai format response
+                # yang kalian buat di app.py, lalu:
+                # with lock:
+                #     hasil[instance_id] += 1
+                instance_id = body.split(":", 1)[1].strip() if ":" in body else body.strip()
+                with lock:
+                    hasil[instance_id] += 1
     except Exception as e:
         with lock:
             hasil["ERROR"] += 1
@@ -47,6 +51,9 @@ def main():
         t.start()
         # TODO 3: batasi jumlah thread aktif bersamaan sesuai CONCURRENCY
         # (mis. dengan semaphore, atau proses batch per CONCURRENCY thread).
+        if len(threads) % CONCURRENCY == 0:
+            for th in threads[-CONCURRENCY:]:
+                th.join()
 
     for t in threads:
         t.join()
