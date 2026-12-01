@@ -65,3 +65,42 @@ tugas-10-arsitektur-cloud-skalabel/
 Kebijakan **Level 2 (AI Assisted Idea Generation & Structuring)** berlaku — lihat [`../RUBRIK-UMUM.md`](../RUBRIK-UMUM.md). Boleh bertanya konsep umum load balancing ke AI; **tidak boleh** meminta AI menuliskan isi `# TODO` di `app/app.py`, `nginx/nginx.conf`, atau `load_test.py`. Catat pemakaian AI di "Log Penggunaan AI" pada `JURNAL.md`.
 
 - `JURNAL.md` wajib mencatat apa yang terjadi jika satu instance `app` dimatikan saat load test berjalan (jalankan skenario ini dan catat hasilnya, jangan cuma diklaim tanpa data).
+
+## Analisis
+### 1. Perbandingan Horizontal Scaling vs Vertical Scaling
+   - Horizontal Scaling (3 instance): Distribusi request per instance: 100, Waktu 0,99 detik
+   - Horizontal Scaling (4 instance): Distribusi request per instance: 75, Waktu 0,90 detik
+   - Vertical Scaling (1 instance besar): Waktu 0,92 detik. Vertical selesai 0,07 detik lebih cepat daripada horizontal 3 instance, dan 0,02 detik lebih lambat daripada horizontal 4 instance.
+
+Yang lebih tangguh untuk skenario *thundering herd* seperti TicketGo menurut kami adalah horizontal scaling. Karena beban dari banyak pengguna dapat dibagi ke beberapa instance sehingga tidak bertumpu pada satu server saja. Selain itu, kapasitas layanan dapat ditingkatkan dengan menambahkan instance baru sesuai kebutuhan.
+
+Sementara itu, vertical scaling memiliki keterbatasan karena peningkatan kapasitas hanya bergantung pada kemampuan satu server. Jika spesifikasi maksimal server sudah tercapai, peningkatan kapasitas akan semakin sulit.
+
+### 2. Keterbatasan Simulasi Dibandingkan Auto-Scaling Cloud Sungguhan
+Simulasi yang dilakukan masih memiliki keterbatasan karena penambahan instance dilakukan secara manual. Artinya, ketika beban pengguna meningkat, administrator harus menambahkan instance sendiri.
+
+Berbeda dengan layanan cloud seperti AWS Auto Scaling Group, proses penambahan dan pengurangan instance dapat dilakukan secara otomatis berdasarkan kondisi sistem.
+
+Komponen yang Dibutuhkan Agar Scaling Menjadi Otomatis:
+
+1. Metric Collector (Pengumpul Metrik)
+
+   Bertugas mengumpulkan informasi kondisi server, seperti penggunaan CPU, RAM, dan jumlah request yang masuk. Contohnya menggunakan Amazon CloudWatch.
+
+2. Auto-Scaler
+
+   Bertugas menentukan kapan instance harus ditambah atau dikurangi berdasarkan metrik yang dikumpulkan.
+
+   Contohnya, jika penggunaan CPU melebihi 70%, sistem akan menambahkan instance baru secara otomatis.
+
+3. Load Balancer
+
+   Bertugas membagi request pengguna ke beberapa instance yang tersedia agar tidak terjadi penumpukan beban pada satu server.
+
+4. Health Check
+
+   Bertugas memeriksa apakah setiap instance berjalan dengan baik dan dapat menerima request. Jika terdapat instance yang tidak sehat, sistem dapat berhenti mengirimkan request ke instance tersebut.
+
+5. Instance Management (Cloud Infrastructure)
+
+   Bertugas membuat dan menghapus instance secara otomatis sesuai perintah dari auto-scaler. Pada AWS, fungsi ini dapat dilakukan menggunakan Auto Scaling Group.
