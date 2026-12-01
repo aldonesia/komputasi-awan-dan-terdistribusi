@@ -27,18 +27,29 @@ Private Cloud, karena model cloud computing yang infrastrukturnya digunakan seca
 
 2. **Rekomendasikan Service Model** (IaaS / PaaS / SaaS) yang tepat untuk komponen-komponen berbeda dari sistem ini (boleh berbeda service model untuk komponen berbeda, mis. database inti vs portal publik untuk pengecekan status).
   
-a. IaaS, digunakan untuk infrastruktur inti sistem, seperti:
+**a. IaaS (Infrastructure as a Service)**
+
+Digunakan untuk infrastruktur inti sistem, seperti:
+
 - Server untuk aplikasi kependudukan.
 - Virtual machine dan jaringan internal.
 - Penyimpanan data NIK dan biometrik.
-b. PaaS, digunakan untuk pengelolaan platform aplikasi dan database, seperti:
+
+**b. PaaS (Platform as a Service)**
+
+Digunakan untuk pengelolaan platform aplikasi dan database, seperti:
+
 - Database Management System.
 - Platform pengembangan dan pengujian aplikasi.
 - Middleware dan API untuk komunikasi antarinstansi.
-c. SaaS, digunakan untuk layanan aplikasi yang siap digunakan, seperti:
+
+**c. SaaS (Software as a Service)**
+
+Digunakan untuk layanan aplikasi yang siap digunakan, seperti:
+
 - Portal layanan administrasi kependudukan.
 - Dashboard pemantauan penggunaan sistem.
-- Portal pengecekan status permohonan dokumen.  
+- Portal pengecekan status permohonan dokumen.
 
 3. Jelaskan **minimal 2 risiko spesifik** dari pilihan kalian dan mitigasinya (mis. jika Hybrid Cloud dipilih: risiko sinkronisasi data antara private & public segment).
 
