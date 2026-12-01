@@ -43,16 +43,14 @@ c. SaaS, digunakan untuk layanan aplikasi yang siap digunakan, seperti:
 - Portal pengecekan status permohonan dokumen.  
 
 3. Jelaskan **minimal 2 risiko spesifik** dari pilihan kalian dan mitigasinya (mis. jika Hybrid Cloud dipilih: risiko sinkronisasi data antara private & public segment).
-```md
 Risiko | Dampak | Mitigasi |
 |---------|---------|---------|
 | Serangan siber dan kebocoran data	| Data pribadi seperti NIK dan biometrik dapat dicuri atau disalahgunakan. | Menggunakan enkripsi data, Multi-Factor Authentication (MFA), firewall, audit keamanan, dan pembatasan hak akses berdasarkan peran (RBAC). |
 | Lonjakan akses melebihi kapasitas | Sistem mengalami keterlambatan respons bahkan downtime ketika diakses banyak instansi secara | bersamaan.	| Menerapkan auto-scaling, load balancing, pemantauan kapasitas, serta menyediakan server cadangan. |
 | Gangguan pusat data | Kerusakan perangkat keras atau bencana dapat menyebabkan layanan tidak tersedia. | Menyediakan pusat data | cadangan (disaster recovery), backup berkala, dan replikasi data yang aman. |
-```  
+  
 4. Bandingkan singkat dengan **satu alternatif yang kalian tolak** — kenapa alternatif itu kurang tepat (mis. kenapa Public Cloud murni ditolak, atau kenapa Private Cloud murni dianggap kurang skalabel).
 Alternatif: Public Cloud  
-```md
 | Aspek | Private Cloud | Public Cloud |
 |---|---|---|
 | Kepemilikan dan kontrol | Dikendalikan pemerintah. | Infrastruktur dikendalikan penyedia layanan cloud. |
