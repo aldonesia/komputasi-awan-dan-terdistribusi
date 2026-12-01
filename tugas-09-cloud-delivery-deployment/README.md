@@ -14,10 +14,52 @@ Pemerintah ingin membangun **Sistem Data Kependudukan** (nama, NIK, alamat, data
 ## Tugas Kelompok
 
 1. **Rekomendasikan Deployment Model** (Public / Private / Hybrid / Community Cloud) yang paling tepat untuk sistem ini. Jelaskan alasannya berdasarkan **karakteristik NIST** (on-demand self-service, broad network access, resource pooling, rapid elasticity, measured service) dikaitkan dengan kebutuhan kerahasiaan vs skalabilitas.
-2. **Rekomendasikan Service Model** (IaaS / PaaS / SaaS) yang tepat untuk komponen-komponen berbeda dari sistem ini (boleh berbeda service model untuk komponen berbeda, mis. database inti vs portal publik untuk pengecekan status).
-3. Jelaskan **minimal 2 risiko spesifik** dari pilihan kalian dan mitigasinya (mis. jika Hybrid Cloud dipilih: risiko sinkronisasi data antara private & public segment).
-4. Bandingkan singkat dengan **satu alternatif yang kalian tolak** — kenapa alternatif itu kurang tepat (mis. kenapa Public Cloud murni ditolak, atau kenapa Private Cloud murni dianggap kurang skalabel).
+  
+Private Cloud, karena model cloud computing yang infrastrukturnya digunakan secara eksklusif oleh satu organisasi. Dalam kasus ini, infrastruktur cloud dikelola dan dikendalikan oleh pemerintah sehingga data kependudukan tetap berada dalam lingkungan yang memiliki kontrol penuh dari negara.  
+*Analisis berdasarkan 5 karakteristik esensial NIST*  
+```md
+| Karakteristik NIST | Penerapan pada sistem kependudukan |
+|---------|---------|
+| On-demand self-service | Pemerintah dapat menambah kapasitas server, penyimpanan, dan komputasi secara mandiri sesuai kebutuhan. |
+| Broad network access | Sistem dapat diakses oleh Dukcapil daerah, kepolisian, dan bank melalui jaringan yang aman. |
+| Resource pooling | Sumber daya komputasi dari pusat data pemerintah dapat digunakan bersama oleh berbagai instansi sesuai hak akses. |
+| Rapid elasticity | Kapasitas sistem dapat ditingkatkan ketika terjadi lonjakan permintaan dan dikurangi kembali ketika permintaan normal. |
+| Measured service | Penggunaan CPU, RAM, penyimpanan, dan bandwidth dapat dipantau untuk mengoptimalkan pemanfaatan sumber daya. |
+```
 
+2. **Rekomendasikan Service Model** (IaaS / PaaS / SaaS) yang tepat untuk komponen-komponen berbeda dari sistem ini (boleh berbeda service model untuk komponen berbeda, mis. database inti vs portal publik untuk pengecekan status).
+  
+a. IaaS, digunakan untuk infrastruktur inti sistem, seperti:
+- Server untuk aplikasi kependudukan.
+- Virtual machine dan jaringan internal.
+- Penyimpanan data NIK dan biometrik.  
+b. PaaS, digunakan untuk pengelolaan platform aplikasi dan database, seperti:
+- Database Management System.
+- Platform pengembangan dan pengujian aplikasi.
+- Middleware dan API untuk komunikasi antarinstansi.  
+c. SaaS, digunakan untuk layanan aplikasi yang siap digunakan, seperti:
+- Portal layanan administrasi kependudukan.
+- Dashboard pemantauan penggunaan sistem.
+- Portal pengecekan status permohonan dokumen.  
+
+3. Jelaskan **minimal 2 risiko spesifik** dari pilihan kalian dan mitigasinya (mis. jika Hybrid Cloud dipilih: risiko sinkronisasi data antara private & public segment).
+```md
+Risiko | Dampak | Mitigasi |
+|---------|---------|---------|
+| Serangan siber dan kebocoran data	| Data pribadi seperti NIK dan biometrik dapat dicuri atau disalahgunakan. | Menggunakan enkripsi data, Multi-Factor Authentication (MFA), firewall, audit keamanan, dan pembatasan hak akses berdasarkan peran (RBAC). |
+| Lonjakan akses melebihi kapasitas | Sistem mengalami keterlambatan respons bahkan downtime ketika diakses banyak instansi secara | bersamaan.	| Menerapkan auto-scaling, load balancing, pemantauan kapasitas, serta menyediakan server cadangan. |
+| Gangguan pusat data | Kerusakan perangkat keras atau bencana dapat menyebabkan layanan tidak tersedia. | Menyediakan pusat data | cadangan (disaster recovery), backup berkala, dan replikasi data yang aman. |
+```  
+4. Bandingkan singkat dengan **satu alternatif yang kalian tolak** — kenapa alternatif itu kurang tepat (mis. kenapa Public Cloud murni ditolak, atau kenapa Private Cloud murni dianggap kurang skalabel).
+Alternatif: Public Cloud  
+```md
+| Aspek	| Private Cloud | Public Cloud |
+|---------|---------|---------|
+| Kepemilikan dan kontrol | Dikendalikan pemerintah. | Infrastruktur dikendalikan penyedia layanan cloud. |
+| Kerahasiaan data | Kontrol langsung terhadap infrastruktur dan kebijakan keamanan. | Bergantung pada pengaturan keamanan dan tanggung jawab penyedia. |
+| Skalabilitas | Dapat ditingkatkan sesuai kapasitas infrastruktur pemerintah. | Umumnya sangat fleksibel dan mudah ditingkatkan. |
+| Pengelolaan | Membutuhkan pengelolaan infrastruktur oleh pemerintah. | Sebagian besar infrastruktur dikelola penyedia. |
+| Kesesuaian kasus | Sangat sesuai.	| Kurang sesuai untuk penyimpanan dan pemrosesan data kependudukan inti dalam kondisi yang ditetapkan. |  
 ## Struktur Submission
 
 ```
