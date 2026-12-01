@@ -12,7 +12,7 @@ import time
 from collections import Counter
 
 TARGET_URL = "http://localhost:8080/"
-TOTAL_REQUESTS = 300
+TOTAL_REQUESTS = 10000
 CONCURRENCY = 30
 
 hasil = Counter()
