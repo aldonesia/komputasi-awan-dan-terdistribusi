@@ -17,7 +17,7 @@ NUM_WORKERS = 10        # jumlah thread pekerja
 processed_count = 0
 
 # TODO 1: Buat objek Lock di sini untuk melindungi `processed_count`.
-# lock = threading.Lock()
+lock = threading.Lock()
 
 
 def process_order(order_id: int) -> None:
@@ -33,7 +33,10 @@ def process_order(order_id: int) -> None:
     # Langkah 2: bungkus increment dengan `with lock:` dan buktikan hasilnya
     #            selalu tepat NUM_ORDERS. Simpan bukti kedua kondisi ini
     #            di JURNAL.md / folder bukti/.
-    pass
+    # with lock:
+    current_count = processed_count
+    time.sleep(0.0001) # Simulasi delay untuk memperbesar kemungkinan race condition
+    processed_count = current_count + 1
 
 
 def worker(order_ids: list) -> None:
@@ -50,6 +53,17 @@ def main() -> None:
     # start semua thread, lalu join semua thread sebelum lanjut.
     threads = []
     # ... isi logika pembagian tugas & pembuatan thread di sini ...
+    
+    # menghitung ukuran tiap chunk supaya terbagai rata
+    chunk_size = len(order_ids) // NUM_WORKERS
+    for i in range(NUM_WORKERS):
+        start_index = i * chunk_size
+        end_index = (i + 1) * chunk_size if i < NUM_WORKERS - 1 else len(order_ids)
+        chunk = order_ids[start_index:end_index]
+
+        t = threading.Thread(target=worker, args=(chunk,))
+        threads.append(t)
+        t.start()
 
     for t in threads:
         t.join()
