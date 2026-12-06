@@ -38,6 +38,27 @@ docker run --rm -it foodgo-custom-vm
 2. Jelaskan **perbedaan Docker container vs VM sungguhan** (isolasi kernel, overhead, use case mana yang lebih cocok untuk container vs VM) — dan kapan simulasi Docker ini **tidak cukup** merepresentasikan IaaS asli (mis. jika perusahaan butuh kernel Linux custom atau OS berbeda dari host).
 3. Estimasi kasar: jika ini benar-benar di-deploy ke VM cloud (mis. AWS EC2 t2.micro Free Tier), instance seperti apa yang dibutuhkan dan berapa biayanya jika keluar dari batas free tier?
 
+
+## Hasil Analisis
+
+### 1. Mengapa Skenario Ini Termasuk IaaS (Bukan PaaS atau SaaS)?
+
+Skenario server Linux kustom FoodGo ini masuk ke model **Infrastructure as a Service (IaaS)** karena perusahaan menyewa sumber daya komputasi dasar (komputasi, *storage*, dan jaringan virtual) lalu memegang kendali penuh mulai dari level **Sistem Operasi (OS)** ke atas.
+
+Dalam pembagian tanggung jawab (*Shared Responsibility Model*) di IaaS, batas pengelolaannya terbagi seperti ini:
+
+* **Dikelola oleh Penyedia Cloud:** Penyedia hanya mengurus perangkat keras fisik (server, disk penyimpanan, jaringan data center) dan lapisan virtualisasi (*hypervisor*) yang menjalankan VM. Penyedia tidak mengatur OS apa yang dipasang atau perintah apa yang dijalankan di dalamnya.
+* **Dikelola oleh Tim IT Perusahaan:**
+  * **Sistem Operasi (OS):** Perusahaan bebas memilih distro Linux penuh (`ubuntu:22.04`), mengatur hak akses file dan direktori (`chmod +x`), sampai menginstal paket level sistem (`apt-get install cron rsync curl`).
+  * **Runtime & Lingkungan Eksekusi:** Perusahaan mengonfigurasi sendiri layanan latar belakang (*daemon* seperti `cron`), direktori kerja (`/opt/provision`), serta *environment variables*.
+  * **Aplikasi & Data:** Perusahaan menulis, menjalankan, dan memelihara skrip otomasinya sendiri (`provision.sh`) beserta file log yang dihasilkan (`/opt/provision/provision.log`).
+
+**Kenapa bukan PaaS atau SaaS?**
+* **Bukan PaaS (Platform as a Service):** Di PaaS, lapisan OS dan *runtime* dikunci serta dikelola penuh oleh penyedia. Pengguna cuma bisa mengunggah kode aplikasi tanpa punya akses *root* untuk menjalankan `apt-get install` atau mengatur *cron job* di level sistem operasi seperti yang dibutuhkan FoodGo.
+* **Bukan SaaS (Software as a Service):** Di SaaS, pengguna cuma memakai aplikasi jadi lewat browser atau API tanpa menyentuh server, OS, maupun skrip otomasi sama sekali.
+
+Karena FoodGo butuh kebebasan mengatur OS Linux dan menjadwalkan skrip internalnya sendiri dengan biaya seminimal mungkin, arsitektur yang dipakai di sini adalah IaaS.
+
 ## Struktur Submission
 
 ```
