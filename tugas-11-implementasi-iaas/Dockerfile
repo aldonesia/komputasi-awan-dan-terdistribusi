@@ -2,16 +2,30 @@
 # supaya mendekati pengalaman provisioning VM (banyak tool tersedia).
 FROM ubuntu:22.04
 
-# TODO 1: install tool yang dibutuhkan script otomasi kalian.
-# Contoh (sesuaikan dengan skenario yang dipilih):
-#   RUN apt-get update && apt-get install -y cron rsync curl && rm -rf /var/lib/apt/lists/*
-RUN apt-get update && apt-get install -y __ISI_PACKAGE_YANG_DIBUTUHKAN__ && rm -rf /var/lib/apt/lists/*
+# Supaya apt-get tidak berhenti menunggu input interaktif (mis. pilih timezone).
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Tool yang dibutuhkan skenario Health Check:
+#   - curl    : mengecek apakah service HTTP masih merespons
+#   - python3 : menjalankan "service internal" sederhana (http.server) yang dipantau
+#   - procps  : perintah ps/kill untuk melihat & mematikan proses
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends curl python3 procps ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /opt/provision
 
 COPY provision.sh .
-RUN chmod +x provision.sh
 
-# TODO 2: tentukan entrypoint yang menjalankan provision.sh saat container start
-# (simulasi user-data script yang jalan otomatis saat VM cloud pertama kali menyala).
+# sed: buang karakter CR (\r) kalau file ter-checkout dengan line ending Windows (CRLF),
+# karena "#!/bin/bash\r" akan membuat script gagal dijalankan di Linux.
+RUN sed -i 's/\r$//' provision.sh && chmod +x provision.sh
+
+# Pengaturan health check (bisa diganti saat docker run dengan -e NAMA=nilai)
+ENV SERVICE_PORT=8000 \
+    CHECK_INTERVAL=5 \
+    MATIKAN_SETELAH=4
+
+# Begitu container ("VM") menyala, provision.sh langsung jalan
+# (simulasi user-data script di EC2).
 ENTRYPOINT ["./provision.sh"]

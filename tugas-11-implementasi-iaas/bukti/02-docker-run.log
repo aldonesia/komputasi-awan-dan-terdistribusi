@@ -1,0 +1,13 @@
+2026-12-07 08:05:33 - Provisioning dimulai - simulasi VM baru menyala
+2026-12-07 08:05:33 - Hostname: 9da4cca08237 | Kernel: 6.6.87.2-microsoft-standard-WSL2
+2026-12-07 08:05:33 - Service internal dinyalakan di port 8000 (PID 16)
+2026-12-07 08:05:35 - Provisioning selesai - health check aktif tiap 5 detik ke http://localhost:8000/
+2026-12-07 08:05:35 - [cek #1] SEHAT - service merespons di port 8000
+2026-12-07 08:05:40 - [cek #2] SEHAT - service merespons di port 8000
+2026-12-07 08:05:45 - [cek #3] SEHAT - service merespons di port 8000
+2026-12-07 08:05:50 - [cek #4] SEHAT - service merespons di port 8000
+2026-12-07 08:05:50 - SIMULASI GANGGUAN: service (PID 16) sengaja dimatikan
+2026-12-07 08:05:56 - [cek #5] PERINGATAN: service TIDAK merespons di port 8000!
+2026-12-07 08:06:01 - [cek #6] PERINGATAN: service TIDAK merespons di port 8000!
+2026-12-07 08:06:06 - [cek #7] PERINGATAN: service TIDAK merespons di port 8000!
+2026-12-07 08:06:11 - [cek #8] PERINGATAN: service TIDAK merespons di port 8000!

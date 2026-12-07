@@ -1,0 +1,32 @@
+$ docker ps --filter name=vm-t11
+CONTAINER ID   IMAGE              COMMAND            CREATED          STATUS          PORTS     NAMES
+9da4cca08237   foodgo-custom-vm   "./provision.sh"   45 seconds ago   Up 40 seconds             vm-t11
+
+$ docker exec vm-t11 ps aux
+USER       PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+root         1  0.1  0.0   4880  3712 ?        Ss   08:05   0:00 /bin/bash ./provision.sh
+root        70  0.0  0.0   2792  1536 ?        S    08:06   0:00 sleep 5
+root        71  0.0  0.0   7072  2816 ?        Rs   08:06   0:00 ps aux
+
+$ docker exec vm-t11 cat /etc/os-release
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="22.04"
+VERSION="22.04.5 LTS (Jammy Jellyfish)"
+VERSION_CODENAME=jammy
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=jammy
+
+$ docker exec vm-t11 uname -r   (kernel di dalam container)
+6.6.87.2-microsoft-standard-WSL2
+$ uname -r   (kernel host)
+6.6.87.2-microsoft-standard-WSL2
+
+$ docker image ls foodgo-custom-vm
+REPOSITORY         TAG       IMAGE ID       CREATED          SIZE
+foodgo-custom-vm   latest    ceb1889f587e   56 seconds ago   171MB
