@@ -1,10 +1,10 @@
 # Jurnal Proses — Tugas 11
 
 ## Pemilihan skenario otomasi
-- Skenario dipilih & alasan: Skenario yang dipilih adalah backup otomatis terjadwal karena data di folder /data/penting itu penting banget dan jangan sampai hilang kalau misalnya tiba-tiba sistem bermasalah. Pakai cron dan rsync, proses backup-nya jadi jalan otomatis secara rutin tanpa perlu capek-capek nyalin manual yang kadang suka lupa, terus hasilnya juga langsung tercatat di log biar gampang dicek.
+- Skenario dipilih & alasan: Skenario yang dipilih adalah backup otomatis terjadwal karena data di folder /data/penting itu sangat penting dan jangan sampai hilang kalau misalnya tiba-tiba sistem bermasalah. Gunakan cron dan rsync, proses backup-nya jadi jalan otomatis secara rutin tanpa perlu salin manual, hasilnya juga langsung tercatat di log agar mudah dicek.
 
 ## Kendala saat build/run
-- ...
+- docker run berhasil membuat container, tetapi ketika menjalankan docker ps, hasilnya kosong.
 
 ## Bukti otomasi berjalan
 - Ringkasan hasil (detail lengkap di folder bukti/):
@@ -15,4 +15,4 @@
 
 | Tanggal | Tool AI | Prompt yang diberikan | Ringkasan saran/ide AI | Bagaimana diolah jadi tulisan/kode sendiri |
 |---|---|---|---|---|
-| ... | ... | ... | ... | ... |
+| 8 Des 2026 | ChatGPT | mengapa saat menjalankan docker ps, hasilnya kosong | Normalisasi format script | ... |
