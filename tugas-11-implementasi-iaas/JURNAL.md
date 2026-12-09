@@ -1,13 +1,19 @@
 # Jurnal Proses — Tugas 11
 
 ## Pemilihan skenario otomasi
-- Skenario dipilih & alasan: ...
+Backup otomatis (cron + rsync) dipilih sebagai fokus implementasi karena memberikan perlindungan data transaksi (laporan_penjualan.csv dan config_server.json) dengan overhead sumber daya yang sangat ringan sehingga sesuai dengan prinsip efisiensi biaya. Dibandingkan log rotation & cleanup yang berfokus mengurangi ukuran berkas lama/log, backup otomatis menjaga keutuhan data penting beserta riwayat snapshot berstempel waktu (backup-YYYYMMDD-HHMMSS) agar dapat dipulihkan jika terjadi perubahan atau kesalahan data. Sementara itu, dibandingkan health check yang hanya memantau status layanan secara real-time tanpa mengamankan isi data, backup otomatis memastikan tersedianya salinan data yang terverifikasi (diff -u) saat terjadi penambahan data (ORD-002) maupun insiden operasional.
 
 ## Kendala saat build/run
-- ...
+- Format line ending (CRLF vs. LF) dan izin eksekusi skrip: Skrip yang dibuat/disunting di lingkungan Windows berpotensi membawa karakter \r sehingga perlu dinormalisasi (sed -i 's/\r$//' provision.sh) dan diberi izin eksekusi (chmod +x provision.sh) saat build.  
+- Artefak & format string pada skrip provisi: Pada output awal provisi terlihat potongan teks vert{} pada baris logging serta karakter backslash pada timestamp baris ORD-001 (\2026-\12-\09 ...), yang perlu dirapikan agar log dan data CSV lebih bersih
+- Quoting, backtick, dan CRLF saat menjalankan perintah dari PowerShell host: Saat mengeksekusi perintah docker exec dari PowerShell, karakter backtick/tanda kutip dan line ending CRLF dari here-string sempat memengaruhi ekspansi variabel $LATEST atau memunculkan suffix \r pada path di bash. Solusinya adalah menggunakan single-quoted here-string (@' ... '@) yang dinormalisasi (-replace "r", "") lalu di-pipe ke docker exec -i foodgo-vm bash`.
 
 ## Bukti otomasi berjalan
-- Ringkasan hasil (detail lengkap di folder bukti/): ...
+### Ringkasan hasil (detail lengkap di folder bukti/):
+- Proses docker build -t foodgo-custom-vm . berhasil menghasilkan image foodgo-custom-vm:latest, dan docker run --rm -it --name foodgo-vm foodgo-custom-vm menjalankan provisi awal, membuat backup inisial, serta mengaktifkan layanan cron ([ OK ]).   
+- Penjadwalan cron terbukti berjalan rutin tiap menit dan membentuk folder snapshot beruntun di /data/foodgo/backup/ (backup-20261209-115129 hingga backup-20261209-122701).   
+- Setelah transaksi ORD-002,Es Teh Manis,5000,2026-12-09 ditambahkan ke /data/foodgo/transaksi/laporan_penjualan.csv, pemeriksaan pada folder backup terbaru (/data/foodgo/backup/backup-20261209-122701) mengonfirmasi keberadaan config_server.json dan laporan_penjualan.csv yang sudah memuat ORD-001 dan ORD-002.   
+- Uji perbandingan diff -u antara file transaksi sumber dan file pada folder backup terbaru menghasilkan status identik (IDENTIK: Data backup terbaru sudah sesuai dengan file sumber.), membuktikan perubahan data berhasil ter-backup tanpa kehilangan baris.   
 
 ## Log Penggunaan AI (Level 2)
 
@@ -15,4 +21,4 @@
 
 | Tanggal | Tool AI | Prompt yang diberikan | Ringkasan saran/ide AI | Bagaimana diolah jadi tulisan/kode sendiri |
 |---|---|---|---|---|
-| ... | ... | ... | ... | ... |
+| 9 Desember 2026 | Gemini AI | berikan alasannya mengapa memilih backup otomatis untuk kasus ini daripada Log rotation & cleanup ataupun Health check,  studi kasusnya Sebuah perusahaan butuh server Linux kustom untuk menjalankan script otomasi internal (mis. backup rutin, pembersihan log, health check) dengan biaya minimal. | Alasan Memilih Backup Otomatis pada Studi Kasus ini, dibandingkan Log rotation & cleanup: Pembersihan log berfokus pada pengelolaan ruang penyimpanan dengan memangkas atau menghapus berkas lama. Pada skenario ini, meskipun pembersihan log tetap berguna untuk menjaga kapasitas disk tetap efisien (hemat biaya penyimpanan), backup otomatis diprioritaskan karena melindungi data operasional/bisnis (laporan_penjualan.csv dan config_server.json) agar tidak hilang akibat kesalahan manusia, bug skrip, atau kegagalan sistem—yang dampaknya jauh lebih mahal daripada sekadar penumpukan log. Dibandingkan Health check: Health check hanya memeriksa apakah suatu layanan/proses hidup atau bermasalah pada saat tertentu, tetapi tidak melakukan pencadangan data. Untuk target biaya minimal, health check saja tidak cukup untuk menjamin pemulihan data ketika terjadi insiden; backup otomatis berbasis cron + rsync memberikan recovery point terjadwal dengan overhead sumber daya yang sangat ringan (cukup menggunakan utilitas bawaan Linux tanpa agen/layanan pemantauan berat yang memakan RAM/CPU tambahan). | Pada studi kasus kebutuhan server Linux kustom berbiaya minimal untuk skrip otomasi internal, backup otomatis (cron + rsync) dipilih sebagai fokus implementasi karena memberikan perlindungan data transaksi (laporan_penjualan.csv dan config_server.json) dengan overhead sumber daya yang sangat ringan sehingga sesuai dengan prinsip efisiensi biaya. Dibandingkan log rotation & cleanup yang berfokus mengurangi ukuran berkas lama/log, backup otomatis menjaga keutuhan data penting beserta riwayat snapshot berstempel waktu (backup-YYYYMMDD-HHMMSS) agar dapat dipulihkan jika terjadi perubahan atau kesalahan data. Sementara itu, dibandingkan health check yang hanya memantau status layanan secara real-time tanpa mengamankan isi data, backup otomatis memastikan tersedianya salinan data yang terverifikasi (diff -u) saat terjadi penambahan data (ORD-002) maupun insiden operasional. |
