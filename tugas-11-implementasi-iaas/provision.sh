@@ -1,50 +1,59 @@
 #!/bin/bash
-# Tugas 11 - Script Otomasi Perusahaan
-#
-# Pilih SATU skenario di bawah (atau buat versi kalian sendiri, jelaskan di README.md):
-#   1. Backup otomatis terjadwal
-#   2. Log rotation & cleanup
-#   3. Health check periodik
-#
-# Skeleton ini memberi kerangka umum. Isi TODO sesuai skenario pilihan kelompok.
+# Tugas 11 - Script Otomasi Perusahaan (FoodGo)
+# Skenario: Backup Otomatis Terjadwal menggunakan rsync dan cron
 
 set -euo pipefail
 
 LOG_FILE="/opt/provision/provision.log"
+SOURCE_DIR="/data/foodgo/transaksi"
+BACKUP_DIR="/data/foodgo/backup"
+BACKUP_SCRIPT="/opt/provision/run_backup.sh"
 
 log() {
-    echo "$(date '+%Y-%m-%d %H:%M:%S') - $1" | tee -a "$LOG_FILE"
+    echo "$(date '+%Y-%m-%d %H:%M:%S') - $1" \vert{} tee -a "$LOG_FILE"
 }
 
-log "Provisioning dimulai - simulasi VM baru menyala"
+log "Provisioning dimulai - simulasi VM FoodGo baru menyala"
 
-# TODO 1: implementasikan skenario otomasi yang kalian pilih di sini.
-# Contoh skenario Backup:
-#   SOURCE_DIR="/data/penting"
-#   BACKUP_DIR="/data/backup"
-#   mkdir -p "$SOURCE_DIR" "$BACKUP_DIR"
-#   cp -r "$SOURCE_DIR"/* "$BACKUP_DIR/backup-$(date +%Y%m%d-%H%M%S)/" 2>/dev/null || true
-#   log "Backup selesai ke $BACKUP_DIR"
-#
-# Contoh skenario Log Rotation:
-#   LOG_DIR="/var/log/aplikasi"
-#   find "$LOG_DIR" -type f -mtime +7 -exec rm {} \;
-#   log "Log lebih dari 7 hari dibersihkan"
-#
-# Contoh skenario Health Check:
-#   while true; do
-#     if ! curl -sf http://localhost:8000/health > /dev/null; then
-#       log "PERINGATAN: service tidak merespons!"
-#     else
-#       log "Service sehat"
-#     fi
-#     sleep 30
-#   done
+# 1. Siapkan direktori sumber dan tujuan backup
+mkdir -p "$SOURCE_DIR" "$BACKUP_DIR"
 
-log "TODO: implementasikan skenario otomasi yang dipilih kelompok"
+# 2. Buat simulasi data perusahaan jika folder sumber masih kosong
+if [ -z "$(ls -A "$SOURCE_DIR")" ]; then
+    echo "id_order,menu,total,waktu" > "$SOURCE_DIR/laporan_penjualan.csv"
+    echo "ORD-001,Ayam Geprek Sambal Matah,25000,$(date '+\%Y-\%m-\%d \%H:\%M:\%S')" >> "$SOURCE_DIR/laporan_penjualan.csv"
+    echo '{"app":"foodgo-api","env":"production","db":"mysql"}' > "$SOURCE_DIR/config_server.json"
+    log "Data simulasi perusahaan dibuat di $SOURCE_DIR"
+fi
 
+# 3. Buat sub-script khusus eksekusi backup agar bisa dipanggil oleh cron
+cat << 'EOF' > "$BACKUP_SCRIPT"
+#!/bin/bash
+SOURCE_DIR="/data/foodgo/transaksi"
+BACKUP_DIR="/data/foodgo/backup"
+LOG_FILE="/opt/provision/provision.log"
+TIMESTAMP=$(date '+%Y%m%d-%H%M%S')
+TARGET="$BACKUP_DIR/backup-$TIMESTAMP"
+
+mkdir -p "$TARGET"
+rsync -a "$SOURCE_DIR/" "$TARGET/"
+echo "$(date '+%Y-%m-%d %H:%M:%S') - [AUTO-BACKUP] Berhasil menyalin data ke $TARGET" >> "$LOG_FILE"
+EOF
+
+chmod +x "$BACKUP_SCRIPT"
+
+# 4. Jalankan backup inisial pertama kali saat VM menyala
+log "Menjalankan backup inisial pertama kali..."
+"$BACKUP_SCRIPT"
+
+# 5. Daftarkan jadwal cron (setiap 1 menit untuk keperluan simulasi/pengujian)
+echo "* * * * * root $BACKUP_SCRIPT" > /etc/cron.d/foodgo-backup
+chmod 0644 /etc/cron.d/foodgo-backup
+
+# 6. Jalankan service cron di background
+service cron start
+log "Service cron aktif - backup otomatis dijadwalkan setiap 1 menit"
 log "Provisioning selesai"
 
-# Jaga container tetap hidup agar bisa diamati (hapus baris ini jika skenario
-# kalian memang dimaksudkan untuk exit setelah selesai, mis. one-shot backup).
-tail -f /dev/null
+# 7. Jaga container tetap hidup sambil menampilkan log secara real-time
+tail -f "$LOG_FILE"
