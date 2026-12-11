@@ -124,3 +124,17 @@ Kebijakan **Level 2 (AI Assisted Idea Generation & Structuring)** berlaku — li
 2.  **Auto-Scaler & Scaling Policy:** Mesin pengambil keputusan (seperti AWS Auto Scaling Group atau Kubernetes Horizontal Pod Autoscaler) yang mengevaluasi data dari *monitoring* berdasarkan aturan ambang batas (*threshold*). Misalnya, memicu *scale-out* saat rata-rata CPU melewati 70%, melakukan *scale-in* saat CPU turun di bawah 30%, serta menerapkan jeda stabilisasi (*cooldown period*) agar sistem tidak terlalu sering menambah atau menghapus *instance* secara fluktuatif (*flapping*).
 3.  **Active Health Check:** Mekanisme pemeriksaan kesehatan secara proaktif di mana *load balancer* secara berkala mengirimkan permintaan *probing* ke *endpoint* khusus (misalnya `/health`) pada setiap *instance*. Cara ini jauh lebih responsif dibandingkan hanya mengandalkan *passive health check* bawaan Nginx open-source yang baru mendeteksi gangguan setelah ada permintaan pengguna asli yang gagal terhubung.
 4.  **Service Discovery / Dynamic Upstream:** Sistem pencatatan layanan dinamis (seperti Consul, etcd, atau DNS internal orkestrator) yang memungkinkan setiap *instance* baru mendaftarkan alamat IP dan *port*-nya secara otomatis ke *load balancer* begitu siap menerima trafik, serta mencabutnya segera saat *instance* dimatikan tanpa perlu menyunting file konfigurasi maupun me-*restart* Nginx secara manual.
+
+   ### Kesimpulan
+   Hasil pengujian menunjukkan lima hal.
+   1. Nginx membagi beban sama rata. Pada load test 300 request dengan concurrency 30, round-robin mengirim 100 request ke tiap instance dalam konfigurasi 3 instance, dan 75 request ke tiap instance dalam konfigurasi 4 instance. Kedua skenario tidak menghasilkan error.
+   2. Menambah instance mempercepat pemrosesan. Empat instance menyelesaikan beban dalam 2,83 detik, turun dari 4,04 detik pada tiga instance. Porsi tiap instance turun dari sekitar 33% menjadi 25%.
+   3. Horizontal scaling mengalahkan vertical scaling. Satu instance dengan 2 CPU dan 1 GB RAM menyelesaikan beban yang sama dalam 30,37 detik, sekitar 7,5 kali lebih lambat dari 3 instance dan sekitar 10,7 kali lebih lambat dari 4 instance. Resource tambahan pada satu node tidak menghilangkan bottleneck, karena semua koneksi tetap mengantre di satu proses aplikasi.
+   4. Arsitektur horizontal bertahan saat satu instance mati. Ketika app2 dimatikan di tengah 2.000 request, Nginx mengalihkan trafik ke instance yang masih hidup dan klien tidak menerima error. Satu server besar menjadi single point of failure: jika server itu crash, seluruh layanan berhenti.
+   5. Simulasi ini punya keterbatasan dibanding auto-scaling cloud sungguhan. Pengembang menambah instance dengan tangan, semua kontainer berbagi satu mesin fisik, dan simulasi tidak punya scale-in otomatis maupun self-healing. Untuk meniru AWS Auto - - Scaling Group, sistem membutuhkan empat komponen:
+   - metric collector, misalnya Prometheus atau CloudWatch
+   - auto-scaler dengan scaling policy dan cooldown period
+   - active health check
+   - service discovery atau dynamic upstream
+
+   Untuk lonjakan trafik seperti penjualan tiket konser, horizontal scaling dengan load balancer memberi waktu respons lebih cepat, ketahanan lebih tinggi, dan kapasitas yang lebih mudah diubah daripada vertical scaling. Tim yang ingin membawa arsitektur ini ke produksi perlu menambahkan auto-scaling dan health check otomatis.

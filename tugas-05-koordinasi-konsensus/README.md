@@ -76,7 +76,7 @@ Mengapa memilih Bully Algorithm pada simulasi ini, dan bagaimana perbandingannya
 | Aspek | Bully Algorithm | Raft Consensus |
 | :--- | :--- | :--- |
 | **Prinsip Pemilihan** | Deterministik berdasarkan **ID tertinggi** yang masih aktif. | Berdasarkan **kelengkapan log transaksi** (*up-to-date log*) dan suara mayoritas (*quorum* $N/2 + 1$). |
-| **Kompleksitas Pesan** | Kasus terburuk mencapai $O(N^2)$ pesan ketika node ber-ID terendah memicu *election*. | Lebih efisien, $O(N)$ pesan per pemilihan melalui mekanisme `RequestVote`. |
+| **Kompleksitas Pesan** | Kasus terburuk sampai $O(N^2)$ pesan ketika node ber-ID terendah memicu *election*. | Lebih efisien, $O(N)$ pesan per pemilihan melalui mekanisme `RequestVote`. |
 | **Kelemahan Utama** | Rentan terhadap *flapping* (jika node ID tertinggi sering mati-nyala, ia terus-menerus merebut posisi leader) dan risiko *split-brain* jika jaringan terpartisi. | Implementasi jauh lebih kompleks (harus mengelola *term*, *log replication*, dan *commit index*). |
 | **Kesesuaian di FoodGo** | Cocok untuk koordinasi ringan di klaster lokal yang jaringannya stabil dan setiap node memiliki akses penyimpanan bersama (*shared state*). | Wajib digunakan jika setiap node menyimpan salinan *log* pesanan lokal dan membutuhkan jaminan konsistensi data yang ketat (*strong consistency*) saat terjadi partisi jaringan. |
 
